@@ -1,5 +1,6 @@
 let socket = new WebSocket("wss://javascript.info/article/websocket/demo/hello");
 socket.onopen = event => {
+    // выводим время сооединения по браузеру
     console.log(`Соединение установлено в ${new Date(event.timeStamp).toLocaleTimeString()}`);
     // проверка состояния соединения перед отправкой сообщения
     if (socket.readyState === WebSocket.OPEN) {

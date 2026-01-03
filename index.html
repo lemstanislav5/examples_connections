@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Robust WebSocket Пример</title>
+    <style>
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .status {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .connected { background: #d4edda; color: #155724; }
+        .disconnected { background: #f8d7da; color: #721c24; }
+        .connecting { background: #fff3cd; color: #856404; }
+        
+        .message-form {
+            margin-bottom: 20px;
+        }
+        
+        .messages {
+            border: 1px solid #ddd;
+            padding: 10px;
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        
+        .message.incoming { background: #e9ecef; }
+        .message.outgoing { background: #d1ecf1; }
+        .message.system { background: #f8d7da; }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .btn-connect { background: #28a745; color: white; }
+        .btn-disconnect { background: #dc3545; color: white; }
+        .btn-send { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Robust WebSocket Демо</h1>
+        
+        <div id="status" class="status">Не подключено</div>
+        
+        <div class="controls">
+            <button id="connectBtn" class="btn-connect">Подключиться</button>
+            <button id="disconnectBtn" class="btn-disconnect" disabled>Отключиться</button>
+            <button id="clearBtn">Очистить историю</button>
+        </div>
+        
+        <div class="message-form">
+            <input type="text" id="messageInput" placeholder="Введите сообщение..." style="width: 300px; padding: 10px;">
+            <button id="sendBtn" class="btn-send" disabled>Отправить</button>
+            
+            <div>
+                <label>
+                    <input type="checkbox" id="autoReconnect" checked> Автопереподключение
+                </label>
+            </div>
+        </div>
+        
+        <div id="messages" class="messages"></div>
+        
+        <div>
+            <h3>Статистика:</h3>
+            <div>Отправлено: <span id="sentCount">0</span></div>
+            <div>Получено: <span id="receivedCount">0</span></div>
+            <div>В очереди: <span id="queuedCount">0</span></div>
+            <div>Попыток переподключения: <span id="reconnectCount">0</span></div>
+        </div>
+    </div>
+    
+    <script src="robust-websocket.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
